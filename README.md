@@ -44,6 +44,19 @@ Calmar 3.355→3.439。Sharpe增量仅+0.057且bootstrap跨零，改善集中于
 [`research/releases/er-global-vix-rv3-dc6-20261123/`](research/releases/er-global-vix-rv3-dc6-20261123/)。
 
 
+### 综合 DAR 风控研究（2026-12-07）
+
+新增研究包
+[`research/techergv_dar_risk_20261207/`](research/techergv_dar_risk_20261207/)：
+将 W16-A10 风格 DAR + SW1 大类行业 DAR 的综合仓位叠加到
+`ER_GLOBAL_VIX`。历史 `2019-08-01..2026-11-16`、5bp：
+综合 DAR 并行风控 `72.94% / 2.801 / -20.42%`，相对现有基线
+`68.42% / 2.566` 有正向点估计，但全期最大回撤不变，Sharpe 增量
+bootstrap 跨零。直接替换 VIX 为 `74.42% / 2.710 / -20.42%`，
+Calmar 更高但 Sharpe 更低。两个 DAR 姿势均未规避 2020 年全期最大
+回撤。状态：`RETROSPECTIVE / NOT_OOS / NO_PRODUCTION_CHANGE`。
+
+
 ## 当前策略分层（2026-11-04）
 
 | 角色 | 标签 | 池子 | k（分位） | 全期Sharpe | 说明 |

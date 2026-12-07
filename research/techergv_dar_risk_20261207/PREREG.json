@@ -1,0 +1,86 @@
+{
+  "experiment_id": "TECHERGV_DAR_RISK_LAYER_20261207",
+  "status": "FROZEN_BEFORE_RUN",
+  "question": "Does the W16-A10 style DAR plus SW1 broad-industry DAR composite position add measurable risk-control value when layered onto the existing TECHERGV effective-rank W/V2 strategy with global VIX de-risking?",
+  "classification": "RETROSPECTIVE_INCREMENTAL_AUDIT_NOT_OOS",
+  "baseline": {
+    "name": "ER_GLOBAL_VIX",
+    "definition": "Current TECHERGV technology sleeve: effective-rank W/V2 selection plus the frozen global VIX 252-day 80th-percentile half-exposure overlay and bond residual."
+  },
+  "primary_candidate": {
+    "name": "DAR_COMBINED_CAP",
+    "definition": "Decision exposure multiplier f_t=min(VIX_multiplier_t, DAR_combined_position_{t-1}). The DAR position is the pre-existing W16-A10 style-DAR plus SW1 industry-DAR combined signal with its frozen 5-day confirmation and 20-day lock.",
+    "mapping": "0%, 50%, 100% technology sleeve; residual in the inherited bond carrier",
+    "cost": "5bp per absolute change in f; 10bp stress"
+  },
+  "secondary_candidates": [
+    {
+      "name": "DAR_RISK_ONLY_CAP",
+      "definition": "Cap the sleeve at 50% only when the combined DAR position equals 0; neutral 50% and full 100% positions do not reduce the existing VIX exposure."
+    },
+    {
+      "name": "DAR_COMBINED_REPLACE_VIX",
+      "definition": "Use the combined DAR position directly as f, replacing rather than stacking the VIX multiplier."
+    },
+    {
+      "name": "DAR_INDUSTRY_CAP",
+      "definition": "Use only the SW1 industry-DAR position as a parallel cap with the current VIX multiplier."
+    },
+    {
+      "name": "DAR_STYLE_CAP",
+      "definition": "Use only the W16-A10 style-DAR position as a parallel cap with the current VIX multiplier."
+    }
+  ],
+  "sample": {
+    "start": "2019-08-01",
+    "end": "2026-11-16",
+    "reason": "Intersection of the frozen TECHERGV technology common axis and the available 2017-onward DAR position path."
+  },
+  "hypotheses": {
+    "H1": "The combined DAR risk layer reduces drawdown or improves Calmar more than the existing VIX layer alone, without losing more than 2pp CAGR.",
+    "H2": "The combined DAR layer adds information beyond simply lowering average exposure, demonstrated against a constant exposure control with the same average sleeve multiplier.",
+    "H3": "The combined DAR layer is more informative than either the industry-DAR or style-DAR leg alone.",
+    "H0": "The combined DAR layer has no reliable incremental risk-adjusted performance or drawdown benefit."
+  },
+  "primary_acceptance": [
+    "Sharpe increases by at least 0.05 versus current ER_GLOBAL_VIX.",
+    "CAGR is no more than 2pp below current ER_GLOBAL_VIX.",
+    "Maximum drawdown is not worse than current ER_GLOBAL_VIX.",
+    "Calmar increases by at least 0.05.",
+    "The 63-day moving-block bootstrap 95% lower bound for the Sharpe difference is above zero.",
+    "The candidate beats its same-average-exposure control on Sharpe or drawdown."
+  ],
+  "robustness": [
+    "Report full period, 2019-2021, 2022-2024, 2025-2026 and 2026.",
+    "Report yearly returns and drawdown episodes.",
+    "Report both 5bp and 10bp overlay turnover costs.",
+    "Report whether the signal reduces exposure on days/weeks where ER_BASE suffers.",
+    "Apply BH adjustment across the five predefined candidate arms for the Sharpe comparison."
+  ],
+  "statistics": {
+    "bootstrap_block_days": 63,
+    "bootstrap_replications": 5000,
+    "seeds": [20261207, 20261208],
+    "annualization_days": 250
+  },
+  "inputs": {
+    "techergv_daily_returns": "/Users/hsh/Documents/Quant/科技轮动/research/runs/effective_rank_global_vix_20261123/outputs/tech_daily_returns.csv",
+    "vix_state": "/Users/hsh/.codex/worktrees/theme-rotation-publish/风格轮动/tech-rotation/w13612-global-vix-20261116/data/vix_state.csv",
+    "dar_positions": "/Users/hsh/Documents/Quant/大类择时/research/runs/sw_absorb_style_n_only_long_sw2_20261112/results/positions.csv",
+    "bond_snapshot": "/Users/hsh/Documents/Quant/因子择时/HA_market_attention_etf_momentum/research/runs/ha_77to30_20261116/adjusted_close_snapshot_20261116.parquet"
+  },
+  "known_limitations": [
+    "The DAR signal uses W16-A10 index proxies before the actual ETF common history; it is not a fully PIT executable ETF history.",
+    "The TECHERGV result is a sleeve-level replay, not a full order-by-order recreation.",
+    "The sample is retrospective and overlaps prior research.",
+    "The DAR signal is broad A-share risk, not technology-specific valuation or crowding.",
+    "Future profitability is not assessed."
+  ],
+  "stop_conditions": [
+    "Do not change the DAR formula, 5-day confirmation, 20-day lock, VIX threshold, costs, or sample after seeing results.",
+    "Do not add threshold or parameter searches.",
+    "Do not promote the overlay based only on a favorable point estimate.",
+    "Do not claim production readiness without a new prospective sample."
+  ],
+  "production_change": false
+}

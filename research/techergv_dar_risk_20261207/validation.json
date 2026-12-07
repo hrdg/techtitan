@@ -1,0 +1,138 @@
+{
+  "experiment_id": "TECHERGV_DAR_RISK_LAYER_20261207",
+  "classification": "RETROSPECTIVE_INCREMENTAL_AUDIT_NOT_OOS",
+  "implementation": {
+    "status": "PASS",
+    "criterion": "The frozen TECHERGV baseline must be reconstructed exactly from ER_BASE, the VIX multiplier and bond residual.",
+    "result": "Maximum absolute daily return difference is 0.",
+    "evidence": [
+      "run.py: reconstructed baseline assertion",
+      "outputs/summary.json: reconstruction_max_abs_diff"
+    ]
+  },
+  "reproducibility": {
+    "status": "PASS",
+    "criterion": "A second execution must reproduce the primary result hashes.",
+    "result": "metrics.csv, daily_returns.csv, bootstrap.csv and summary.json are byte-identical across two executions.",
+    "evidence": [
+      "logs/run.log",
+      "logs/repro_run.log"
+    ]
+  },
+  "source_fidelity": {
+    "status": "PASS",
+    "criterion": "Use the frozen TECHERGV returns, frozen VIX state and the pre-existing W16-A10/SW1 combined DAR position without changing its formula.",
+    "result": "Primary candidate uses f=min(VIX multiplier, lagged W16_A10__SW1 position). No parameter search was performed.",
+    "evidence": [
+      "PREREG.json",
+      "run.py: combined_lag and f_dar",
+      "outputs/exposure_multipliers.csv"
+    ]
+  },
+  "time_contract": {
+    "status": "PASS",
+    "criterion": "The DAR position must use the last decision known before the returned day.",
+    "result": "The stored DAR position is shifted one trading session before alignment to TECHERGV returns.",
+    "evidence": [
+      "run.py: positions[...].shift(1)",
+      "outputs/daily_state.csv"
+    ]
+  },
+  "accounting": {
+    "status": "PASS",
+    "criterion": "Candidate return equals exposure times ER_BASE plus bond residual minus overlay turnover cost.",
+    "result": "5bp primary and 10bp stress costs are reported; baseline reconstruction matches exactly.",
+    "evidence": [
+      "run.py: apply_exposure",
+      "outputs/metrics.csv"
+    ]
+  },
+  "point_in_time": {
+    "status": "PARTIAL",
+    "criterion": "All signal and return inputs should be historically available without proxy contamination.",
+    "result": "The signal is causal, but W16-A10 uses index proxies before the actual ETF common history and the upstream vendor vintage is not fully certified.",
+    "evidence": [
+      "PREREG.json: known_limitations",
+      "REPORT.md: 边界"
+    ]
+  },
+  "statistical_confirmation": {
+    "status": "NOT_CONFIRMED",
+    "criterion": "Primary Sharpe lower bound must exceed zero and the BH-adjusted q-value should be below 0.05.",
+    "result": "Sharpe difference +0.235, 95% interval [-0.106,+0.672], nominal p=0.2164, BH q=0.8108.",
+    "evidence": [
+      "outputs/bootstrap.csv"
+    ]
+  },
+  "mdd_increment": {
+    "status": "FAIL",
+    "criterion": "Primary risk layer should improve or at least not worsen full-period maximum drawdown.",
+    "result": "Maximum drawdown is unchanged at -20.42%; DAR remained full exposure during the 2020 maximum-drawdown episode.",
+    "evidence": [
+      "outputs/drawdown_episodes.csv",
+      "outputs/daily_state.csv"
+    ]
+  },
+  "performance_increment": {
+    "status": "POINT_ESTIMATE_ONLY",
+    "criterion": "Primary CAGR, Sharpe and Calmar versus current TECHERGV.",
+    "result": "CAGR 72.94% vs 68.42%; Sharpe 2.801 vs 2.566; Calmar 3.572 vs 3.351; 10bp Sharpe 2.784.",
+    "evidence": [
+      "outputs/metrics.csv"
+    ]
+  },
+  "same_average_exposure_control": {
+    "status": "PASS",
+    "criterion": "Candidate should add value over a constant exposure with the same average multiplier.",
+    "result": "Candidate Sharpe 2.801 vs 2.321 for the same-average control; Sharpe difference bootstrap interval [0.030,1.098]. The control nevertheless has a shallower maximum drawdown.",
+    "evidence": [
+      "outputs/metrics.csv",
+      "outputs/bootstrap.csv"
+    ]
+  },
+  "component_ablation": {
+    "status": "SUPPORTED_POINT_ESTIMATE",
+    "criterion": "Combined DAR should outperform industry-only and style-only overlays in point estimate.",
+    "result": "Combined Sharpe 2.801, industry-only 2.460, style-only 2.497.",
+    "evidence": [
+      "outputs/metrics.csv",
+      "outputs/bootstrap.csv"
+    ]
+  },
+  "subperiod_stability": {
+    "status": "FAIL",
+    "criterion": "The increment should not depend on one narrow subperiod.",
+    "result": "Sharpe increment is -0.143 in 2019-2021, +0.543 in 2022-2024 and +0.400 in 2025-2026.",
+    "evidence": [
+      "outputs/metrics.csv",
+      "outputs/segment_bootstrap.csv"
+    ]
+  },
+  "actual_etf_robustness": {
+    "status": "POSITIVE_BUT_NOT_CONFIRMED",
+    "criterion": "Recheck with the actual W16-A10 ETF history.",
+    "result": "2022-12-05..2026-09-30: CAGR 91.25% vs 83.23%, Sharpe 3.455 vs 2.993, MDD -14.91% vs -15.95%; Sharpe difference interval [-0.231,+1.352].",
+    "evidence": [
+      "outputs/actual_etf_metrics.csv",
+      "outputs/actual_etf_bootstrap.csv"
+    ]
+  },
+  "independent_oos": {
+    "status": "NOT_AVAILABLE",
+    "criterion": "An unseen prospective sample.",
+    "result": "No independent prospective sample exists.",
+    "evidence": [
+      "PREREG.json",
+      "REPORT.md"
+    ]
+  },
+  "conclusions": {
+    "implementation_correctness": "PASS",
+    "statistical_validity": "NOT_CONFIRMED",
+    "full_period_mdd_improvement": "REJECTED",
+    "risk_adjusted_return_increment": "POINT_ESTIMATE_IMPROVEMENT_STATISTICALLY_INCONCLUSIVE",
+    "combined_vs_single_leg": "SUPPORTED_POINT_ESTIMATE",
+    "production_change": "REJECTED",
+    "future_profitability": "NOT_ASSESSED"
+  }
+}
