@@ -49,7 +49,8 @@ Calmar 3.355→3.439。Sharpe增量仅+0.057且bootstrap跨零，改善集中于
 新增研究包
 [`research/techergv_dar_risk_20261207/`](research/techergv_dar_risk_20261207/)：
 将 W16-A10 风格 DAR + SW1 大类行业 DAR 的综合仓位叠加到
-`ER_GLOBAL_VIX`。历史 `2019-08-01..2026-11-16`、5bp：
+`ER_GLOBAL_VIX`；本库口径中 `TECHERGV = ER_GLOBAL_VIX`。历史
+`2019-08-01..2026-11-16`、5bp：
 综合 DAR 并行风控 `72.94% / 2.801 / -20.42%`，相对现有基线
 `68.42% / 2.566` 有正向点估计，但全期最大回撤不变，Sharpe 增量
 bootstrap 跨零。直接替换 VIX 为 `74.42% / 2.710 / -20.42%`，

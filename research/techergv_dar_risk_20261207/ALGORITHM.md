@@ -3,6 +3,15 @@
 实验日期：2026-12-07  
 状态：`RETROSPECTIVE / NOT_OOS / NO_PRODUCTION_CHANGE`
 
+标签约定：
+
+```text
+TECHERGV = ER_GLOBAL_VIX
+```
+
+本文中的基线、DAR 并行风控和 DAR 直接替换 VIX 都绑定同一冻结父实验
+`ER_GLOBAL_VIX@20261123`。
+
 ## 1. 总体流程
 
 ```text
@@ -66,7 +75,7 @@ Calmar= CAGR / |MDD|
 
 | 策略 | CAGR | Sharpe | 最大回撤 | Calmar |
 | --- | ---: | ---: | ---: | ---: |
-| 现有 TECHERGV / VIX | 68.42% | 2.566 | -20.42% | 3.351 |
+| 现有 TECHERGV / VIX（即 `ER_GLOBAL_VIX`） | 68.42% | 2.566 | -20.42% | 3.351 |
 | 综合 DAR 并行风控 | 72.94% | 2.801 | -20.42% | 3.572 |
 | 综合 DAR 并行风控，10bp | 72.51% | 2.784 | -20.42% | 3.551 |
 | 综合 DAR 直接替换 VIX | 74.42% | 2.710 | -20.42% | 3.645 |

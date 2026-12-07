@@ -6,6 +6,17 @@
 [`ALGORITHM.md`](ALGORITHM.md)，冻结规格与验证结论见
 [`PREREG.json`](PREREG.json) / [`validation.json`](validation.json)。
 
+标签口径：
+
+```text
+TECHERGV = ER_GLOBAL_VIX
+```
+
+下表中的“现有 TECHERGV / VIX”、综合 DAR 并行风控、综合 DAR 直接
+替换 VIX 三者都以 `ER_GLOBAL_VIX@20261123` 为共同基线。前两者保留
+VIX 层，并用综合 DAR 并行压低敞口；第三者用综合 DAR 直接替换该
+VIX 层。
+
 ## 结论
 
 ```text
@@ -19,7 +30,7 @@ FUTURE_PROFITABILITY: NOT_ASSESSED
 
 | 策略 | CAGR | Sharpe | 最大回撤 | Calmar |
 | --- | ---: | ---: | ---: | ---: |
-| 现有 TECHERGV / VIX | 68.42% | 2.566 | -20.42% | 3.351 |
+| 现有 TECHERGV / VIX（即 `ER_GLOBAL_VIX`） | 68.42% | 2.566 | -20.42% | 3.351 |
 | **综合 DAR 并行风控** | **72.94%** | **2.801** | -20.42% | **3.572** |
 | 综合 DAR 并行风控，10bp | 72.51% | 2.784 | -20.42% | 3.551 |
 | **综合 DAR 直接替换 VIX** | **74.42%** | 2.710 | -20.42% | **3.645** |
