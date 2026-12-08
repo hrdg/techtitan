@@ -56,6 +56,9 @@ Calmar 3.355→3.439。Sharpe增量仅+0.057且bootstrap跨零，改善集中于
 bootstrap 跨零。直接替换 VIX 为 `74.42% / 2.710 / -20.42%`，
 Calmar 更高但 Sharpe 更低。两个 DAR 姿势均未规避 2020 年全期最大
 回撤。状态：`RETROSPECTIVE / NOT_OOS / NO_PRODUCTION_CHANGE`。
+文档中的 `f` 定义为科技袖套总敞口乘数；VIX 252 日时序分位映射为
+`0.5/1.0`，综合 DAR 经 5 日确认/20 日锁定后映射为 `0/0.5/1`，再
+滞后一日进入 `min()` 或替换 VIX。
 
 
 ## 当前策略分层（2026-11-04）
